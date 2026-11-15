@@ -104,7 +104,8 @@ function formatCurrentTrackHtml($trackString) {
 
     <link rel="preload" href="css/main.css?v=1.3" as="style">
     <link rel="preload" href="images/Site%20Banner-option3_1_1.webp" as="image" fetchpriority="high">
-    <link rel="preload" href="<?php echo htmlspecialchars($initial_art_url); ?>" as="image" fetchpriority="high">
+    <link rel="preload" href="<?php echo htmlspecialchars($initial_art_url); ?>" as="image" crossorigin="anonymous" fetchpriority="high">
+
 
     <meta name="description" content="Stream America's Country! Enjoy three decades of country music from the 90s to today. Listen live on any device with no registration required.">
     <meta name="author" content="SuiteSounds Entertainment, LLC">
