@@ -1,12 +1,16 @@
 <?php
-// Pre-fetch stream data on server-load for instant rendering
+// Pre-fetch stream data on server-load for instant rendering & caching
 $history_file = __DIR__ . '/song_history.json';
+$cache_file = __DIR__ . '/artwork_cache.json';
+
 $initial_current = "America's Country - Three DECADES of Country";
 $initial_history = [
     "George Strait - Troubadour",
     "Alan Jackson - Chattahoochee",
     "Tim McGraw - Live Like You Were Dying"
 ];
+
+$initial_art_url = "images/logo-5001.png"; // Default fallback
 
 if (file_exists($history_file)) {
     $saved_data = json_decode(file_get_contents($history_file), true);
@@ -25,6 +29,43 @@ if (file_exists($history_file)) {
             // Remaining items form the true past track history
             if (!empty($display_saved)) {
                 $initial_history = array_values(array_slice($display_saved, 0, 3));
+            }
+        }
+    }
+}
+
+// Check if we already cached the artwork for this exact current track locally
+$cachedArt = [];
+if (file_exists($cache_file)) {
+    $cachedArt = json_decode(file_get_contents($cache_file), true);
+}
+
+if (isset($cachedArt['track']) && $cachedArt['track'] === $initial_current && !empty($cachedArt['url'])) {
+    // Instant load from local cache - zero network wait!
+    $initial_art_url = $cachedArt['url'];
+} else {
+    // Fallback lookup if cache doesn't match current track yet
+    if (strpos($initial_current, ' - ') !== false) {
+        list($artist, $title) = explode(' - ', $initial_current, 2);
+        $cleanArtist = trim(preg_split('/ft\.|feat\.|&|,/i', $artist)[0]);
+        $cleanTitle = trim(preg_split('/\(|\[|live|remix/i', $title)[0]);
+        
+        $query = urlencode("$cleanArtist $cleanTitle");
+        $url = "https://itunes.apple.com/search?term={$query}&entity=song&limit=1";
+        
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 1.5);
+        $response = curl_exec($ch);
+        curl_close($ch);
+        
+        if ($response) {
+            $data = json_decode($response, true);
+            if (!empty($data['results'][0]['artworkUrl100'])) {
+                $initial_art_url = str_replace('100x100bb', '300x300bb', $data['results'][0]['artworkUrl100']);
+                // Save to local cache so next page view is instant
+                file_put_contents($cache_file, json_encode(['track' => $initial_current, 'url' => $initial_art_url]));
             }
         }
     }
@@ -59,9 +100,11 @@ function formatCurrentTrackHtml($trackString) {
     <link rel="dns-prefetch" href="https://ecdn.onlineradiobox.com">
     <link rel="dns-prefetch" href="https://cdn.onlineradiobox.com">
     <link rel="preconnect" href="https://ais-sa2.cdnstream1.com" crossorigin>
+    <link rel="preconnect" href="https://is1-ssl.mzstatic.com" crossorigin>
 
     <link rel="preload" href="css/main.css?v=1.3" as="style">
     <link rel="preload" href="images/Site%20Banner-option3_1_1.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="<?php echo htmlspecialchars($initial_art_url); ?>" as="image" fetchpriority="high">
 
     <meta name="description" content="Stream America's Country! Enjoy three decades of country music from the 90s to today. Listen live on any device with no registration required.">
     <meta name="author" content="SuiteSounds Entertainment, LLC">
@@ -156,7 +199,7 @@ function formatCurrentTrackHtml($trackString) {
                 </div>
 
                 <div class="ac-player-main-flex">
-                    <img id="album-art" src="images/logo-5001.png" alt="Album Art" crossorigin="anonymous">
+                    <img id="album-art" src="<?php echo htmlspecialchars($initial_art_url); ?>" alt="Album Art" crossorigin="anonymous" fetchpriority="high">
                     <div class="ac-now-playing-box">
                         <span class="ac-label">NOW PLAYING</span>
                         <div id="now-playing-track" class="ac-track-title"><?php echo formatCurrentTrackHtml($initial_current); ?></div>
