@@ -427,10 +427,11 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
 }
 .station-liquid-dock {
   position: fixed;
-  bottom: 20px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 9999;
+
 
   display: inline-flex;
   align-items: center;
