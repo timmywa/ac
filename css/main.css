@@ -485,11 +485,12 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
 }
 .ac-mid-ad {
   max-width: 728px;
-  margin: 28px auto;
-  padding: 12px 16px;
+  margin: 16px auto;
+  padding: 10px 14px;
+  min-height: 0;
+  height: auto;
   text-align: center;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  overflow: hidden;
 }
