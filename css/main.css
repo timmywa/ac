@@ -439,18 +439,19 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
   border-radius: 9999px;
   white-space: nowrap;
 
-  /* Bright warm frosted glass — keeps dark/orange text legible over dark cards */
-  background: rgba(252, 249, 245, 0.82);
+  /* True translucent glass so background blur shows through */
+  background: rgba(252, 249, 245, 0.38);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
 
-  /* Dual rim: dark outer hairline for white pages + bright inner specular for dark cards */
-  border: 1px solid rgba(40, 28, 20, 0.14);
+  /* Specular top highlight + subtle outer edge */
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
     0 8px 28px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  color: #2b211a;
+  color: #1f1712;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
   font-size: 0.9rem;
   line-height: 1.2;
 }
@@ -460,16 +461,22 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
 }
 
 .station-liquid-dock .dot {
-  opacity: 0.55;
+  opacity: 0.6;
   user-select: none;
 }
 
 .station-liquid-dock a {
   text-decoration: none;
   color: inherit;
-  opacity: 0.88;
+  opacity: 0.9;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
+.station-liquid-dock a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 
 .station-liquid-dock a:hover {
   opacity: 1;
