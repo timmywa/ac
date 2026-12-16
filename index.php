@@ -220,7 +220,7 @@ function formatCurrentTrackHtml($trackString) {
                      style="display:block"
                      data-ad-client="ca-pub-7092128557292662"
                      data-ad-slot="2815237035"
-                     data-ad-format="auto"
+                     data-ad-format="horizontal"
                      data-full-width-responsive="true"></ins>
                 <script>
                      (adsbygoogle = window.adsbygoogle || []).push({});
