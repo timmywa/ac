@@ -211,6 +211,21 @@ function formatCurrentTrackHtml($trackString) {
                     <source src="https://ais-sa2.cdnstream1.com/1976_128.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
+                
+                <div class="ac-mid-ad" aria-label="Advertisement">
+                  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7092128557292662"
+                     crossorigin="anonymous"></script>
+                <!-- AC-Midpage-chill -->
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-7092128557292662"
+                     data-ad-slot="2815237035"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+                </div>
 
                 <div class="ac-history-section">
                     <span class="ac-history-label">Recently Played</span>
