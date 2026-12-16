@@ -429,3 +429,54 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
 strong { color: var(--primary-brown); }
 em { color: var(--deep-red); }
 footer em { color: inherit; }
+
+.station-liquid-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  white-space: nowrap;
+
+  /* Liquid Glass translucent surface + refraction blur */
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Specular glass rim & floating depth */
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.station-liquid-dock strong {
+  font-weight: 700;
+}
+
+.station-liquid-dock .dot {
+  opacity: 0.55;
+  user-select: none;
+}
+
+.station-liquid-dock a {
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.station-liquid-dock a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
