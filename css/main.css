@@ -425,11 +425,6 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
     padding: 15px;
     font-style: italic;
 }
-
-strong { color: var(--primary-brown); }
-em { color: var(--deep-red); }
-footer em { color: inherit; }
-
 .station-liquid-dock {
   position: fixed;
   bottom: 20px;
@@ -444,17 +439,18 @@ footer em { color: inherit; }
   border-radius: 9999px;
   white-space: nowrap;
 
-  /* Liquid Glass translucent surface + refraction blur */
-  background: rgba(255, 255, 255, 0.22);
+  /* Bright warm frosted glass — keeps dark/orange text legible over dark cards */
+  background: rgba(252, 249, 245, 0.82);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
 
-  /* Specular glass rim & floating depth */
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  /* Dual rim: dark outer hairline for white pages + bright inner specular for dark cards */
+  border: 1px solid rgba(40, 28, 20, 0.14);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
+  color: #2b211a;
   font-size: 0.9rem;
   line-height: 1.2;
 }
@@ -471,7 +467,7 @@ footer em { color: inherit; }
 .station-liquid-dock a {
   text-decoration: none;
   color: inherit;
-  opacity: 0.85;
+  opacity: 0.88;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -479,4 +475,3 @@ footer em { color: inherit; }
   opacity: 1;
   text-decoration: underline;
 }
-
