@@ -95,10 +95,7 @@ function formatCurrentTrackHtml($trackString) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>America's Country - Listen Live | Three Decades of Country</title>
-    
-    <link rel="preconnect" href="https://onlineradiobox.com" crossorigin>
-    <link rel="dns-prefetch" href="https://ecdn.onlineradiobox.com">
-    <link rel="dns-prefetch" href="https://cdn.onlineradiobox.com">
+
     <link rel="preconnect" href="https://ais-sa2.cdnstream1.com" crossorigin>
     <link rel="preconnect" href="https://is1-ssl.mzstatic.com" crossorigin>
 
@@ -213,8 +210,6 @@ function formatCurrentTrackHtml($trackString) {
                 </audio>
                 
                 <div class="ac-mid-ad" aria-label="Advertisement">
-                  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7092128557292662"
-                     crossorigin="anonymous"></script>
                 <!-- AC-Midpage-chill -->
                 <ins class="adsbygoogle"
                      style="display:block"
