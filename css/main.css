@@ -381,12 +381,51 @@ footer a {
     color: var(--gold);
 }
 
+/* Subpage navigation & About/Contact/Privacy cards */
+.subpage-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--rust-red);
+    font-family: 'Bree Serif', serif;
+    font-size: 0.95rem;
+}
+
+.subpage-nav .nav-dot {
+    margin: 0 8px;
+    opacity: 0.6;
+}
+
+.policy-updated {
+    font-size: 0.88rem;
+    font-style: italic;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.subpage-heading {
+    font-family: 'Rye', serif;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    color: var(--primary-brown);
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+}
+
+.subpage-lead {
+    margin: 0 0 24px 0;
+    opacity: 0.9;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .twocolumns, ul:not(:is(.twocolumns, .orbPpl, .orbFl, .social-links)) {
         grid-template-columns: 1fr;
     }
-    
+
     section {
         padding: 15px;
     }
@@ -425,64 +464,7 @@ section:nth-of-type(5) { animation-delay: 0.5s; }
     padding: 15px;
     font-style: italic;
 }
-.station-liquid-dock {
-  position: fixed;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
 
-
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border-radius: 9999px;
-  white-space: nowrap;
-
-  /* True translucent glass so background blur shows through */
-  background: rgba(252, 249, 245, 0.38);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-
-  /* Specular top highlight + subtle outer edge */
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-
-  color: #1f1712;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
-  font-size: 0.9rem;
-  line-height: 1.2;
-}
-
-.station-liquid-dock strong {
-  font-weight: 700;
-}
-
-.station-liquid-dock .dot {
-  opacity: 0.6;
-  user-select: none;
-}
-
-.station-liquid-dock a {
-  text-decoration: none;
-  color: inherit;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.station-liquid-dock a:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
-
-
-.station-liquid-dock a:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
 .ac-mid-ad {
   max-width: 728px;
   margin: 16px auto;
