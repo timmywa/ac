@@ -596,6 +596,13 @@ function formatCurrentTrackHtml($trackString) {
     </main>
 
     <footer>
+            <footer>
+        <p>
+            <a href="/">Home</a> &bull;
+            <a href="/about.html#about">About</a> &bull;
+            <a href="/about.html#contact">Contact</a> &bull;
+            <a href="/about.html#privacy">Privacy Policy</a>
+        </p>
         <p>Thank you for visiting <em>America's Country</em>! All Rights Reserved.<br>
         Copyright © 2011 - <span id="current-year"></span> SuiteSounds Entertainment, LLC.</p>
         <p>
