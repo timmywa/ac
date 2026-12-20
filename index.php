@@ -639,8 +639,7 @@ function formatCurrentTrackHtml($trackString) {
                 hosted_button_id: 'AG8ADTWQ3VKRE',
                 image: {
                     src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif',
-                    alt: 'Donate with PayPal button',
-                    loading: 'lazy'
+                    alt: 'Donate with PayPal button'
                 }
             }).render('#donate-button');
         }
@@ -685,8 +684,8 @@ function formatCurrentTrackHtml($trackString) {
             }
         }
     </script>
-    <script defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7092128557292662" crossorigin="anonymous"></script>
-    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-7PSR0H57RS"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7092128557292662" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7PSR0H57RS"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
