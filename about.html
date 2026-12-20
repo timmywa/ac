@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About, Contact &amp; Privacy | America's Country</title>
+    <meta name="description" content="Learn more about America's Country, contact the station, and review our privacy policy.">
+    <link rel="canonical" href="https://americascountry.us/about.html">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/main.css?v=1.3">
+</head>
+<body>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
+    <div class="theme-switcher" id="theme-switcher" onclick="toggleTheme()" role="button" tabindex="0" aria-label="Toggle light or dark theme">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-switcher-text" id="theme-text">Dark</span>
+    </div>
+
+    <main class="container">
+        <header>
+            <a href="https://americascountry.us" aria-label="America's Country Homepage">
+                <img src="images/Site%20Banner-option3_1_1.webp"
+                    fetchpriority="high"
+                    loading="eager"
+                    alt="America's Country - Free Online Country Radio Station Banner"
+                    width="800"
+                    height="400">
+            </a>
+            <h1><span class="tagline">Station Info &amp; Policies</span></h1>
+        </header>
+
+        <section>
+            <div class="subpage-nav">
+                <a href="/">&larr; Back to Live Stream</a>
+                <nav aria-label="Page sections">
+                    <a href="#about">About</a>
+                    <span class="nav-dot">&bull;</span>
+                    <a href="#contact">Contact</a>
+                    <span class="nav-dot">&bull;</span>
+                    <a href="#privacy">Privacy Policy</a>
+                </nav>
+            </div>
+
+            <h2 class="subpage-heading">America's Country</h2>
+            <p class="subpage-lead">Three Decades of Country &mdash; from the 90s to today.</p>
+
+            <section id="about">
+                <h2>About America&rsquo;s Country</h2>
+                <p>
+                    <strong>America&rsquo;s Country</strong> is an independent, 24/7 internet radio station operated by <strong>SuiteSounds Entertainment, LLC</strong>. Built for listeners who love real storytelling, big hooks, and familiar songs, we program three decades of country music from the 1990s to today with no registration required.
+                </p>
+                <p>
+                    We also operate our sister station, <a href="https://americascountryclassics.com" target="_blank" rel="noopener noreferrer">America&rsquo;s Country Classics</a>, focusing on the classic hits of the 1990s and 2000s alongside unforgettable legends.
+                </p>
+            </section>
+
+            <section id="contact">
+                <h2>Contact &amp; Listener Support</h2>
+                <p>
+                    Have a question about the stream, a song request, or something that isn&rsquo;t working right? Reach out anytime.
+                </p>
+                <p>
+                    <strong>Email:</strong> <a href="mailto:help@americascountry.us">help@americascountry.us</a><br>
+                    <strong>Phone / Text:</strong> <a href="tel:+18017884916">+1 (801) 788-4916</a><br>
+                    <strong>Website:</strong> <a href="https://americascountry.us">americascountry.us</a>
+                </p>
+            </section>
+
+            <section id="privacy">
+                <h2>Privacy Policy</h2>
+                <p class="policy-updated">Last updated: December 2026</p>
+                <p>
+                    <strong>America&rsquo;s Country</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), operated by SuiteSounds Entertainment, LLC, respects your privacy. You do not need to create an account or submit personal information to listen to our stream.
+                </p>
+                <p>
+                    <strong>Advertising &amp; Analytics Cookies:</strong> We use third-party advertising and analytics partners, including Google AdSense and Google Analytics, to display ads and measure site traffic. Third-party vendors, including Google, use cookies to serve ads based on a visitor&rsquo;s prior visits to this website or other websites. You can manage or opt out of personalized advertising at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.
+                </p>
+                <p>
+                    <strong>Streaming &amp; Server Logs:</strong> When you stream audio or load pages, standard technical details&mdash;such as IP address, browser or media player type, referring page, and timestamp&mdash;may be logged by our web and streaming servers to deliver playback and maintain reliability.
+                </p>
+                <p>
+                    <strong>External Links:</strong> This site links to station directories, social media platforms, and our sister station. We are not responsible for the privacy practices or content of external websites.
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <a href="/">Home</a> &bull;
+            <a href="/about.html#about">About</a> &bull;
+            <a href="/about.html#contact">Contact</a> &bull;
+            <a href="/about.html#privacy">Privacy Policy</a>
+        </p>
+        <p>Thank you for visiting <em>America's Country</em>! All Rights Reserved.<br>
+        Copyright &copy; 2011 - <span id="current-year"></span> SuiteSounds Entertainment, LLC.</p>
+    </footer>
+
+    <script>
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+            applyTheme(currentTheme);
+            updateThemeUI();
+        });
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', currentTheme);
+            applyTheme(currentTheme);
+            updateThemeUI();
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        function updateThemeUI() {
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            if (!themeIcon || !themeText) return;
+            themeIcon.textContent = currentTheme === 'light' ? '☀️' : '🌙';
+            themeText.textContent = currentTheme === 'light' ? 'Light' : 'Dark';
+        }
+    </script>
+</body>
+</html>
