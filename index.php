@@ -517,7 +517,7 @@ function formatCurrentTrackHtml($trackString) {
                     <li><a href="https://liveonlineradio.net/americas-country" target="_blank" rel="noopener noreferrer">Live Online Radio</a></li>
                     <li><a href="https://forwardmystream.com/station/americascountry" target="_blank" rel="noopener noreferrer">Forward My Stream</a></li>
                     <li><a href="https://radioonlinelive.com/usa/americas-country/" target="_blank" rel="noopener noreferrer">Radio Online Live</a></li>
-                    <li><a href-"https://www.radioguide.fm/internet-radio-usa-utah/americas-country" target="_blank" rel="noopener noreferrer">RadioGuide.fm</a></li>
+                    <li><a href="https://www.radioguide.fm/internet-radio-usa-utah/americas-country" target="_blank" rel="noopener noreferrer">RadioGuide.fm</a></li>
                     <li><a href="https://us-radio.com/americas-country-r7148" target="_blank" rel="noopener noreferrer">US-Radio.com</a></li>
                     <li><a href="https://theonestopradio.com/radio/us-america-s-country" target="_blank" rel="noopener noreferrer">OneStop Radio</a></li>
                     <li><a href="https://liveradious.com/13239-americas-country.html" target="_blank" rel="noopener noreferrer">Live Radio US</a></li>
